@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Session &amp; Break Planner</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Study Session Planner</h1>
+
+      <!-- description of app -->
+      <div class="app-description">
+        <p>Use this study planner to organize your study time effectively. Enter a subject, how many hours you want to study, and a how you would like to pace yourself. The planner splits your time into focus rounds with breaks in between.</p>
+      </div>
+
+      <!-- main input area for user inputs like subject, hours, ... -->
+      <div class="input-container">
+        <div class="input-group">
+          <input type="text" id="subject-input" placeholder="Subject or assignment...">
+          <input type="number" id="hours-input" placeholder="Hours" min="0.5" max="12" step="0.5">
+        </div>
+
+        <div class="input-group">
+          <select id="pacing-input"></select>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="snack-input">
+          Add a longer snack break halfway through
+        </label>
+
+        <!-- buttons -->
+        <div class="button-group">
+          <button id="build-button">Build Schedule</button>
+          <button id="reset-button">Reset</button>
+        </div>
+
+        <p id="error-message" class="error-message"></p>
+      </div>
+
+      <!-- schedule area  -->
+      <div id="results-container" class="results-container hidden">
+        <h2 id="results-title"></h2>
+
+        <div class="summary">
+          <div class="summary-box"><span id="rounds-count" class="summary-number"></span>Study Rounds</div>
+          <div class="summary-box"><span id="breaks-count" class="summary-number"></span>Breaks</div>
+          <div class="summary-box"><span id="focus-time" class="summary-number"></span>Total Focus Time</div>
+        </div>
+
+        <ul id="schedule-list" class="schedule-list"></ul>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
